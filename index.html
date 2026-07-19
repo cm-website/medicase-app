@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediCase App - Smart Medication Management</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            overflow-x: hidden;
+            background: #0a0e1a;
+            color: #ffffff;
+        }
+
+        section {
+            min-height: 100vh;
+            scroll-margin-top: 100px;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 1200px;
+            padding: 12px 28px;
+            background: rgba(10, 14, 26, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 50px;
+            border: 1px solid rgba(64, 192, 224, 0.2);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .navbar-logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        .navbar-brand-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: #ffffff;
+            letter-spacing: 0.3px;
+        }
+
+        .navbar-links {
+            display: flex;
+            gap: 8px;
+            list-style: none;
+        }
+
+        .navbar-links a {
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-links a:hover,
+        .navbar-links a.active {
+            color: #40c0e0;
+            background: rgba(64, 192, 224, 0.12);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .hamburger span {
+            width: 24px;
+            height: 2px;
+            background: #ffffff;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 14, 26, 0.97);
+            backdrop-filter: blur(20px);
+            z-index: 999;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .mobile-menu.open {
+            display: flex;
+        }
+
+        .mobile-menu a {
+            text-decoration: none;
+            color: #ffffff;
+            font-size: 24px;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .mobile-menu a:hover {
+            color: #40c0e0;
+        }
+
+        .mobile-menu-close {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            cursor: pointer;
+            font-size: 28px;
+            color: #ffffff;
+            background: none;
+            border: none;
+            line-height: 1;
+        }
+
+        /* ===== HERO SECTION ===== */
+        #home {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 120px 20px 60px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #0a0e1a 0%, #0d1528 50%, #0a1420 100%);
+        }
+
+        #home::before {
+            content: '';
+            position: absolute;
+            top: -200px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(ellipse, rgba(64, 192, 224, 0.12) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        #home::after {
+            content: '';
+            position: absolute;
+            bottom: -100px;
+            right: -100px;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(ellipse, rgba(0, 160, 128, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-logo {
+            width: 150px;
+            height: 150px;
+            border-radius: 34px;
+            object-fit: cover;
+            box-shadow: 0 20px 60px rgba(64, 192, 224, 0.3), 0 0 0 1px rgba(64, 192, 224, 0.15);
+            margin-bottom: 32px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+        }
+
+        .hero-app-name {
+            font-size: 64px;
+            font-weight: 600;
+            color: #ffffff;
+            letter-spacing: -1px;
+            margin-bottom: 16px;
+            line-height: 1.1;
+        }
+
+        .hero-app-name span {
+            background: linear-gradient(90deg, #40c0e0, #00a080);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-tagline {
+            font-size: 19px;
+            color: rgba(255, 255, 255, 0.55);
+            max-width: 500px;
+            line-height: 1.6;
+            margin-bottom: 40px;
+            font-weight: 400;
+        }
+
+        .download-buttons {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .download-btn {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-radius: 12px;
+            overflow: hidden;
+            display: block;
+        }
+
+        .download-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 30px rgba(64, 192, 224, 0.25);
+        }
+
+        .download-btn img {
+            height: 50px;
+            display: block;
+        }
+
+        .hero-scroll-hint {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            opacity: 0.4;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        .hero-scroll-hint span {
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #40c0e0;
+        }
+
+        .scroll-arrow {
+            width: 20px;
+            height: 20px;
+            border-right: 2px solid #40c0e0;
+            border-bottom: 2px solid #40c0e0;
+            transform: rotate(45deg);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(8px); }
+        }
+
+        /* ===== FEATURES / CAROUSEL SECTION ===== */
+        #features {
+            background: linear-gradient(180deg, #080c18 0%, #0c1220 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 80px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #features::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 900px;
+            height: 600px;
+            background: radial-gradient(ellipse, rgba(64, 192, 224, 0.06) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .section-label {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #40c0e0;
+            margin-bottom: 12px;
+        }
+
+        .section-heading {
+            font-size: 42px;
+            font-weight: 600;
+            color: #ffffff;
+            text-align: center;
+            margin-bottom: 16px;
+            letter-spacing: -0.5px;
+        }
+
+        .section-subheading {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.45);
+            text-align: center;
+            max-width: 500px;
+            margin-bottom: 60px;
+            line-height: 1.6;
+        }
+
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            height: 70vh;
+            min-height: 520px;
+            perspective: 1200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .carousel {
+            position: relative;
+            width: 280px;
+            height: 100%;
+            transform-style: preserve-3d;
+        }
+
+        .carousel-slide {
+            position: absolute;
+            width: 280px;
+            height: auto;
+            max-height: 580px;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.5s ease;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: auto;
+            max-height: 580px;
+            object-fit: contain;
+            border-radius: 32px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+        }
+
+        .carousel-slide.active {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1) rotateY(0deg);
+            z-index: 10;
+            pointer-events: auto;
+        }
+
+        .carousel-slide.active img {
+            box-shadow: 0 30px 80px rgba(64, 192, 224, 0.2), 0 0 0 1px rgba(64, 192, 224, 0.1);
+        }
+
+        .carousel-slide.prev {
+            opacity: 0.5;
+            transform: translate(-130%, -50%) scale(0.78) rotateY(28deg);
+            z-index: 5;
+        }
+
+        .carousel-slide.next {
+            opacity: 0.5;
+            transform: translate(30%, -50%) scale(0.78) rotateY(-28deg);
+            z-index: 5;
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(64, 192, 224, 0.12);
+            border: 1px solid rgba(64, 192, 224, 0.3);
+            color: #40c0e0;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 20;
+            backdrop-filter: blur(10px);
+        }
+
+        .carousel-btn:hover {
+            background: rgba(64, 192, 224, 0.25);
+            border-color: rgba(64, 192, 224, 0.6);
+            box-shadow: 0 0 20px rgba(64, 192, 224, 0.2);
+        }
+
+        .carousel-btn-prev {
+            left: 0;
+        }
+
+        .carousel-btn-next {
+            right: 0;
+        }
+
+        .carousel-dots {
+            display: flex;
+            gap: 10px;
+            margin-top: 36px;
+            justify-content: center;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: #40c0e0;
+            width: 24px;
+            border-radius: 4px;
+            box-shadow: 0 0 10px rgba(64, 192, 224, 0.5);
+        }
+
+        /* ===== FEATURE CARDS BELOW CAROUSEL ===== */
+        .feature-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            max-width: 1100px;
+            width: 100%;
+            margin-top: 80px;
+            padding: 0 20px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 28px 24px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            background: rgba(64, 192, 224, 0.07);
+            border-color: rgba(64, 192, 224, 0.2);
+            transform: translateY(-4px);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .feature-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(64, 192, 224, 0.2), rgba(0, 160, 128, 0.15));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            margin-bottom: 16px;
+            border: 1px solid rgba(64, 192, 224, 0.2);
+        }
+
+        .feature-card h3 {
+            font-size: 15px;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 8px;
+        }
+
+        .feature-card p {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.5);
+            line-height: 1.6;
+        }
+
+        /* ===== MISSION SECTION ===== */
+        #about {
+            background: linear-gradient(135deg, #0a0e1a 0%, #0d1830 50%, #091218 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 80px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #about::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 30%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(ellipse, rgba(96, 96, 224, 0.07) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        #about::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: 10%;
+            transform: translateY(-50%);
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(ellipse, rgba(0, 160, 128, 0.07) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .mission-label {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #40c0e0;
+            margin-bottom: 40px;
+        }
+
+        .mission-text {
+            font-size: 40px;
+            font-weight: 600;
+            line-height: 1.3;
+            max-width: 900px;
+            color: #ffffff;
+            letter-spacing: -0.5px;
+        }
+
+        .mission-text .accent {
+            color: #40c0e0;
+        }
+
+        .mission-text .accent-green {
+            color: #00a080;
+        }
+
+        .mission-divider {
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, #40c0e0, #00a080);
+            border-radius: 2px;
+            margin: 50px auto;
+        }
+
+        .mission-sub {
+            font-size: 17px;
+            color: rgba(255, 255, 255, 0.45);
+            max-width: 560px;
+            line-height: 1.7;
+        }
+
+        /* ===== FOUNDER SECTION ===== */
+        #founder {
+            background: linear-gradient(180deg, #080c18 0%, #0a0e1a 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 80px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #founder::before {
+            content: '';
+            position: absolute;
+            bottom: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 700px;
+            height: 500px;
+            background: radial-gradient(ellipse, rgba(64, 192, 224, 0.07) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .founder-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 28px;
+            padding: 56px 60px;
+            max-width: 680px;
+            width: 100%;
+            text-align: center;
+            backdrop-filter: blur(20px);
+            position: relative;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.4);
+        }
+
+        .founder-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(64, 192, 224, 0.4), transparent);
+        }
+
+        .founder-label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #40c0e0;
+            margin-bottom: 32px;
+        }
+
+        .founder-avatar {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid rgba(64, 192, 224, 0.3);
+            box-shadow: 0 0 0 6px rgba(64, 192, 224, 0.08), 0 20px 50px rgba(0, 0, 0, 0.5);
+            margin-bottom: 28px;
+        }
+
+        .founder-name {
+            font-size: 34px;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .founder-title {
+            font-size: 14px;
+            color: #40c0e0;
+            font-weight: 500;
+            margin-bottom: 24px;
+            letter-spacing: 1px;
+        }
+
+        .founder-bio {
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.55);
+            line-height: 1.8;
+            max-width: 520px;
+            margin: 0 auto;
+        }
+
+        /* ===== DOWNLOAD SECTION ===== */
+        #download {
+            background: linear-gradient(135deg, #0a0e1a 0%, #091218 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 80px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #download::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 1000px;
+            height: 600px;
+            background: radial-gradient(ellipse, rgba(64, 192, 224, 0.08) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .download-headline {
+            font-size: 58px;
+            font-weight: 600;
+            background: linear-gradient(135deg, #ffffff 0%, #40c0e0 50%, #00a080 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+            line-height: 1.1;
+        }
+
+        .download-subtitle {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.45);
+            max-width: 460px;
+            line-height: 1.6;
+            margin-bottom: 50px;
+        }
+
+        .download-disclaimer {
+            margin-top: 40px;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.25);
+            max-width: 500px;
+            line-height: 1.6;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: #060810;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 40px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .footer-logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            object-fit: cover;
+        }
+
+        .footer-brand-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .footer-right {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 6px;
+        }
+
+        .footer-email a {
+            color: #40c0e0;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-email a:hover {
+            color: #ffffff;
+        }
+
+        .footer-copy {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.25);
+        }
+
+        /* ===== ANIMATIONS ===== */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .animate-delay-1 { transition-delay: 0.1s; }
+        .animate-delay-2 { transition-delay: 0.2s; }
+        .animate-delay-3 { transition-delay: 0.3s; }
+        .animate-delay-4 { transition-delay: 0.4s; }
+        .animate-delay-5 { transition-delay: 0.5s; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .feature-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar-links {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hero-app-name {
+                font-size: 36px;
+            }
+
+            .hero-tagline {
+                font-size: 16px;
+            }
+
+            .hero-logo {
+                width: 110px;
+                height: 110px;
+                border-radius: 24px;
+            }
+
+            .section-heading {
+                font-size: 30px;
+            }
+
+            .carousel-slide img {
+                max-width: 220px;
+                max-height: 460px;
+            }
+
+            .carousel-container {
+                height: 60vh;
+                min-height: 400px;
+            }
+
+            .download-buttons {
+                flex-direction: column;
+                gap: 15px;
+                align-items: center;
+            }
+
+            .mission-text {
+                font-size: 26px;
+            }
+
+            .download-headline {
+                font-size: 36px;
+            }
+
+            .founder-card {
+                padding: 40px 28px;
+            }
+
+            .feature-cards {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+            }
+
+            footer {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                padding: 32px 24px;
+            }
+
+            .footer-right {
+                align-items: center;
+            }
+
+            .carousel-btn-prev {
+                left: -10px;
+            }
+
+            .carousel-btn-next {
+                right: -10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-app-name {
+                font-size: 30px;
+            }
+
+            .section-heading {
+                font-size: 26px;
+            }
+
+            .mission-text {
+                font-size: 22px;
+            }
+
+            .download-headline {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="#home" class="navbar-brand">
+            <img src="logo.png" alt="MediCase Logo" class="navbar-logo">
+            <span class="navbar-brand-name">MediCase</span>
+        </a>
+        <ul class="navbar-links">
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#download">Download</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger" aria-label="Open menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- MOBILE MENU -->
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="mobile-menu-close" id="mobileMenuClose" aria-label="Close menu">&#x2715;</button>
+        <a href="#home" class="mobile-link">Home</a>
+        <a href="#features" class="mobile-link">Features</a>
+        <a href="#about" class="mobile-link">About</a>
+        <a href="#download" class="mobile-link">Download</a>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section id="home">
+        <img src="logo.png" alt="MediCase App Logo" class="hero-logo animate-on-scroll">
+        <h1 class="hero-app-name animate-on-scroll animate-delay-1">Medi<span>Case</span></h1>
+        <p class="hero-tagline animate-on-scroll animate-delay-2">Your smart companion for effortless medication management — stay on track, every dose, every day.</p>
+        <div class="download-buttons animate-on-scroll animate-delay-3">
+            <a href="https://apps.apple.com/us/app/medicase-app/id6760003395" class="download-btn" target="_blank" rel="noopener">
+                <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store">
+            </a>
+        </div>
+        <div class="hero-scroll-hint">
+            <span>Scroll</span>
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- FEATURES / CAROUSEL SECTION -->
+    <section id="features">
+        <p class="section-label animate-on-scroll">App Screenshots</p>
+        <h2 class="section-heading animate-on-scroll animate-delay-1">See It In Action</h2>
+        <p class="section-subheading animate-on-scroll animate-delay-2">Experience intuitive medication tracking right at your fingertips, seamlessly connected to your smart case.</p>
+
+        <div class="carousel-container animate-on-scroll animate-delay-2">
+            <div class="carousel" id="carousel">
+                <div class="carousel-slide" data-index="0">
+                    <img src="appSS/screenshot1.png" alt="MediCase App Screenshot 1">
+                </div>
+                <div class="carousel-slide" data-index="1">
+                    <img src="appSS/screenshot2.png" alt="MediCase App Screenshot 2">
+                </div>
+                <div class="carousel-slide" data-index="2">
+                    <img src="appSS/screenshot3.png" alt="MediCase App Screenshot 3">
+                </div>
+            </div>
+            <button class="carousel-btn carousel-btn-prev" id="prevBtn" aria-label="Previous slide">&#8249;</button>
+            <button class="carousel-btn carousel-btn-next" id="nextBtn" aria-label="Next slide">&#8250;</button>
+        </div>
+        <div class="carousel-dots" id="carouselDots">
+            <div class="dot active" data-dot="0"></div>
+            <div class="dot" data-dot="1"></div>
+            <div class="dot" data-dot="2"></div>
+        </div>
+
+        <div class="feature-cards">
+            <div class="feature-card animate-on-scroll animate-delay-1">
+                <div class="feature-icon">⏰</div>
+                <h3>Smart Reminders</h3>
+                <p>Customizable medication schedules with timely reminders so you never miss a dose.</p>
+            </div>
+            <div class="feature-card animate-on-scroll animate-delay-2">
+                <div class="feature-icon">📡</div>
+                <h3>Bluetooth Monitoring</h3>
+                <p>Connect to your MediCase device for real-time compartment status and battery tracking.</p>
+            </div>
+            <div class="feature-card animate-on-scroll animate-delay-3">
+                <div class="feature-icon">📊</div>
+                <h3>Adherence Reports</h3>
+                <p>View dose history and insights to understand your habits and share with your provider.</p>
+            </div>
+            <div class="feature-card animate-on-scroll animate-delay-1">
+                <div class="feature-icon">🔐</div>
+                <h3>Secure & Private</h3>
+                <p>Your health data is encrypted and protected. You control what's collected and stored.</p>
+            </div>
+            <div class="feature-card animate-on-scroll animate-delay-2">
+                <div class="feature-icon">☁️</div>
+                <h3>Cloud Sync</h3>
+                <p>Seamless cloud backup keeps your medication history safe and accessible everywhere.</p>
+            </div>
+            <div class="feature-card animate-on-scroll animate-delay-3">
+                <div class="feature-icon">🌙</div>
+                <h3>Dark Mode</h3>
+                <p>Full dark mode support for comfortable viewing at any time of day or night.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- MISSION SECTION -->
+    <section id="about">
+        <p class="mission-label animate-on-scroll">Our Mission</p>
+        <p class="mission-text animate-on-scroll animate-delay-1">
+            We believe <span class="accent">managing your health</span> shouldn't be a burden — it should be as natural as breathing. MediCase transforms the daily challenge of medication adherence into a <span class="accent-green">seamless, connected experience</span> that empowers you to take control of your well-being.
+        </p>
+        <div class="mission-divider animate-on-scroll animate-delay-2"></div>
+        <p class="mission-sub animate-on-scroll animate-delay-3">Because when medication management becomes effortless, people live healthier lives — and that changes everything.</p>
+    </section>
+
+    <!-- FOUNDER SECTION -->
+    <section id="founder">
+        <div class="founder-card animate-on-scroll">
+            <p class="founder-label">Meet the Founder</p>
+            <img src="logo.png" alt="Jerry Shi" class="founder-avatar">
+            <h2 class="founder-name">Jerry Shi</h2>
+            <p class="founder-title">Student Entrepreneur &amp; Developer</p>
+            <p class="founder-bio">Jerry is a driven high school student entrepreneur who identified a real-world problem in medication management and built a smart solution to solve it. With a passion for merging hardware and software, he created MediCase to help people take control of their health through thoughtful, technology-driven design. His work reflects a deep commitment to building tools that genuinely make life better.</p>
+        </div>
+    </section>
+
+    <!-- DOWNLOAD CTA SECTION -->
+    <section id="download">
+        <h2 class="download-headline animate-on-scroll">Ready to Get<br>Started?</h2>
+        <p class="download-subtitle animate-on-scroll animate-delay-1">Download MediCase today and take the first step toward smarter, stress-free medication management.</p>
+        <div class="download-buttons animate-on-scroll animate-delay-2">
+            <a href="https://apps.apple.com/us/app/medicase-app/id6760003395" class="download-btn" target="_blank" rel="noopener">
+                <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store">
+            </a>
+        </div>
+        <p class="download-disclaimer animate-on-scroll animate-delay-3">MediCase is a personal medication management tool and is not a substitute for professional medical advice. Always consult your healthcare provider.</p>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-brand">
+            <img src="logo.png" alt="MediCase Logo" class="footer-logo">
+            <span class="footer-brand-name">MediCase App</span>
+        </div>
+        <div class="footer-right">
+            <p class="footer-email"><a href="mailto:hello@codingmind.com">hello@codingmind.com</a></p>
+            <p class="footer-copy">© 2026 MediCase App. Created by Jerry Shi.</p>
+        </div>
+    </footer>
+
+    <script>
+        // ===== CAROUSEL =====
+        const slides = document.querySelectorAll('.carousel-slide');
+        const dots = document.querySelectorAll('.dot');
+        const totalSlides = slides.length;
+        let currentSlide = 0;
+
+        function updateCarousel() {
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active', 'prev', 'next');
+                if (index === currentSlide) {
+                    slide.classList.add('active');
+                } else if (index === (currentSlide - 1 + totalSlides) % totalSlides) {
+                    slide.classList.add('prev');
+                } else if (index === (currentSlide + 1) % totalSlides) {
+                    slide.classList.add('next');
+                }
+            });
+            updateDots();
+        }
+
+        function updateDots() {
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateCarousel();
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateCarousel();
+        }
+
+        document.getElementById('nextBtn').addEventListener('click', nextSlide);
+        document.getElementById('prevBtn').addEventListener('click', prevSlide);
+
+        dots.forEach((dot) => {
+            dot.addEventListener('click', () => {
+                currentSlide = parseInt(dot.getAttribute('data-dot'));
+                updateCarousel();
+            });
+        });
+
+        let autoPlay = setInterval(nextSlide, 4000);
+
+        const carouselContainer = document.querySelector('.carousel-container');
+        carouselContainer.addEventListener('mouseenter', () => clearInterval(autoPlay));
+        carouselContainer.addEventListener('mouseleave', () => {
+            autoPlay = setInterval(nextSlide, 4000);
+        });
+
+        updateCarousel();
+
+        // ===== MOBILE MENU =====
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileMenuClose = document.getElementById('mobileMenuClose');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        hamburger.addEventListener('click', () => {
+            mobileMenu.classList.add('open');
+        });
+
+        mobileMenuClose.addEventListener('click', () => {
+            mobileMenu.classList.remove('open');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+            });
+        });
+
+        // ===== SMOOTH SCROLL =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // ===== NAVBAR ACTIVE STATE =====
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.navbar-links a');
+
+        function updateActiveNav() {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 150;
+                if (window.scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', updateActiveNav);
+
+        // ===== INTERSECTION OBSERVER =====
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
